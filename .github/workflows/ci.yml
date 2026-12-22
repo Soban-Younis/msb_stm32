@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: uoohyo/stm32-cmake:latest
+      options: --user root
     steps:
       - uses: actions/checkout@v4
         with:
