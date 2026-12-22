@@ -1,0 +1,13 @@
+{
+    "cmake.environment": {
+        "PATH": "/home/muhammad-soban-younis/.local/share/stm32cube/bundles/gnu-tools-for-stm32/15.3.1+st.1/bin:${env:PATH}"
+    },
+    "stm32cube-ide-clangd.path": "cube",
+    "stm32cube-ide-clangd.arguments": [
+        "starm-clangd",
+        "--query-driver=/home/muhammad-soban-younis/.local/share/stm32cube/bundles/gnu-tools-for-stm32/15.3.1+st.1/bin/arm-none-eabi-gcc",
+        "--query-driver=/home/muhammad-soban-younis/.local/share/stm32cube/bundles/gnu-tools-for-stm32/15.3.1+st.1/bin/arm-none-eabi-g++",
+        "--compile-commands-dir=${workspaceFolder}/build/Release"
+    ],
+    "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json"
+}

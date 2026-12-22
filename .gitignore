@@ -1,0 +1,72 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# CMake generated files
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_deps
+.ninja_log
+
+# VS Code
+.vscode/*.log
+.vscode/*.bak
+.vscode/ipch/
+.vscode/.cmake/
+.vscode/compile_commands.json
+
+# Keep team-shared VS Code config (settings.json, tasks.json, launch.json, etc.)
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/c_cpp_properties.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log
+
+# STM32CubeIDE / VS Code ST extension artifacts
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.cyclo
+*.o
+*.obj
+*.a
+*.d
+*.dmp
+*.i
+*.ii
+*.s
+.settings/
+.stm32cubeide/
+stm32cubeide-export.json
+STM32CubeIDE/
+Debug/
+Release/
+
+# Environment / secrets
+.env
+*.pem
+*.key
+*.crt

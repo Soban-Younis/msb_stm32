@@ -1,0 +1,3 @@
+[submodule "Common/ChronoLog"]
+	path = Common/ChronoLog
+	url = https://github.com/Hamas888/ChronoLog.git

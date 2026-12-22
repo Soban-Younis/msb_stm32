@@ -1,2 +1,1 @@
-# msb_stm32
-Minimal Secure Bootloader STM32
+# minimal_secure_bootloader_stm32

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container:
+      image: uoohyo/stm32-cmake:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build firmware
+        run: |
+          rm -rf build
+          cmake --preset Release
+          cmake --build --preset Release
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: build/Release/*.elf
+
+      - name: Run unit tests
+        run: |
+          rm -rf build/tests
+          cmake -S . -B build/tests -DBUILD_TESTS=ON
+          cmake --build build/tests
+          ctest --test-dir build/tests --output-on-failure
