@@ -47,7 +47,7 @@ MEMORY
 {
   RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 128K
   SRAM2    (xrw)    : ORIGIN = 0x10000000,   LENGTH = 32K
-  ROM    (rx)    : ORIGIN = 0x08000000,   LENGTH = 512K
+  ROM    (rx)    : ORIGIN = 0x08000000,   LENGTH = 64K
 }
 
 /* Sections */

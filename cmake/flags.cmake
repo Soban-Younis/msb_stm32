@@ -110,7 +110,7 @@ target_link_options(${PROJECT_NAME} PUBLIC
         --specs=nano.specs
         -T${CMAKE_CURRENT_BINARY_DIR}/STM32L452RETX_FLASH.ld
         --specs=nosys.specs
-        -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/UART_TwoBoards_ComPolling.map
+        -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.map
         -static
     >
 
@@ -119,7 +119,7 @@ target_link_options(${PROJECT_NAME} PUBLIC
         --specs=nano.specs
         -T${CMAKE_CURRENT_BINARY_DIR}/STM32L452RETX_FLASH.ld
         --specs=nosys.specs
-        -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/UART_TwoBoards_ComPolling.map
+        -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.map
         -static
     >
 

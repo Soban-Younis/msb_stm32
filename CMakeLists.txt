@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.20)
 option(BUILD_TESTS "Build host unit tests with Unity" OFF)
 
 if(BUILD_TESTS)
-    project(UART_TwoBoards_ComPolling_Tests C CXX)
+    project(msb_stm32_Tests C CXX)
     enable_testing()
     include(CTest)
 
@@ -24,32 +24,41 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/target.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/gcc-arm-none-eabi.cmake)
 
 # Project definition
-project(UART_TwoBoards_ComPolling)
+project(msb_stm32)
 
 # Enable CMake support for ASM and C/CPP languages
 enable_language(C CXX ASM)
 
-set(PROJECT_NAME UART_TwoBoards_ComPolling)
+set(PROJECT_NAME msb_stm32)
 
 # Create an executable object type
 add_executable(${PROJECT_NAME} ${SOURCES} ${LINKER_SCRIPT})
 
 # Add ChronoLog
 add_subdirectory(Common/ChronoLog)
-# Add main project header path to ChronoLog
+
+# Add ChronoLog include paths / definitions
 target_include_directories(ChronoLog PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Inc
     ${CMAKE_CURRENT_SOURCE_DIR}/Inc
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/STM32L4xx_HAL_Driver/Inc
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/CMSIS/Device/ST/STM32L4xx/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/CMSIS/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/BSP/STM32L4xx_Nucleo
+    ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/BSP/Components/Common
 )
 
 target_compile_definitions(ChronoLog PRIVATE
     STM32L452xx
     USE_HAL_DRIVER
 )
+
+target_compile_options(ChronoLog PRIVATE
+    -mcpu=cortex-m4
+    -mfpu=fpv4-sp-d16
+    -mfloat-abi=hard
+    -mthumb
+)
+
 target_link_libraries(${PROJECT_NAME} ChronoLog)
 
 # Include additional CMake files for flags, components, and files
@@ -67,14 +76,6 @@ target_include_directories(${PROJECT_NAME} PRIVATE
   # User defined include directories
 )
 
-# Compiler options
-target_compile_options(ChronoLog PRIVATE
-    -mcpu=cortex-m4
-    -mfpu=fpv4-sp-d16
-    -mfloat-abi=hard
-    -mthumb
-)
-
 # Add additional defined symbols
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     STM32L452xx
@@ -82,7 +83,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 )
 
 # Linker options
-target_link_options(${PROJECT_NAME} PRIVATE 
+target_link_options(${PROJECT_NAME} PRIVATE
   # User defined linker options
 )
 
